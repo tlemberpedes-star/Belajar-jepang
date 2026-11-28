@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nihongo Cepat – Belajar Bahasa Jepang</title>
+<style>
+:root{--bg:#fbf7f2;--fg:#2a2320;--card:#fff;--mut:#7a6f68;--ac:#c8372d;--ac2:#fde8e5;--ok:#2e8b57;--bd:#e6ddd4;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1614;--fg:#f3ece6;--card:#252019;--mut:#a89d94;--ac:#ff6b5e;--ac2:#3a2420;--ok:#5ac88a;--bd:#3a332d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1614;--fg:#f3ece6;--card:#252019;--mut:#a89d94;--ac:#ff6b5e;--ac2:#3a2420;--ok:#5ac88a;--bd:#3a332d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:12px 14px 40px}
+header{display:flex;justify-content:space-between;align-items:center;margin:6px 0 10px}
+h1{font-size:1.25rem;margin:0}h1 span{color:var(--ac)}
+.xp{background:var(--ac2);color:var(--ac);padding:4px 12px;border-radius:99px;font-weight:700;font-size:.9rem}
+nav{display:flex;gap:6px;margin-bottom:14px}
+nav button{flex:1;padding:10px 4px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:12px;font:inherit;font-size:.9rem;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac);font-weight:700}
+section{display:none}section.on{display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.chip{padding:6px 12px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:99px;font:inherit;font-size:.85rem;cursor:pointer}
+.chip.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.k{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 0;text-align:center;cursor:pointer;color:var(--fg);font:inherit}
+.k b{display:block;font-size:1.7rem;font-weight:500;line-height:1.2}.k small{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:12px}
+.btn{background:var(--ac);color:#fff;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
+.btn.g{background:var(--card);color:var(--fg);border:1px solid var(--bd);font-weight:500}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:10px}
+.v{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin-bottom:8px}
+.v b{font-size:1.3rem}.v small{color:var(--mut);display:block}
+.pad{position:relative;width:100%;max-width:320px;aspect-ratio:1;margin:0 auto;background:var(--card);border:2px dashed var(--bd);border-radius:16px;overflow:hidden}
+.pad .gd{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12rem;opacity:.13;pointer-events:none;user-select:none}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.cen{text-align:center}.big{font-size:4.5rem;line-height:1.2;margin:8px 0}.mid{font-size:2rem;margin:14px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts button{padding:14px 6px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:12px;font:inherit;font-size:1.1rem;cursor:pointer}
+.opts button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.opts button.no{background:var(--ac);color:#fff;border-color:var(--ac)}
+.bar{display:flex;justify-content:space-between;color:var(--mut);font-size:.9rem}
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mc{aspect-ratio:1;border-radius:12px;border:1px solid var(--bd);background:var(--ac);color:transparent;font:inherit;font-size:1.6rem;cursor:pointer}
+.mc.up{background:var(--card);color:var(--fg)}.mc.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;padding:14px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:16px;font:inherit;cursor:pointer;min-height:120px}.tile span{font-size:1.8rem}.tile small{color:var(--mut)}.tile em{font-style:normal;font-size:.7rem;background:var(--ac);color:#fff;padding:2px 8px;border-radius:99px;margin-top:auto}.tile.hot{grid-column:1/-1;border-color:var(--ac);background:var(--ac2);min-height:100px}
+.code{font-size:2.8rem;font-weight:800;letter-spacing:.25em;color:var(--ac);margin:4px 0 8px;padding-left:.25em}#dbox .rin{margin:6px 0}
+nav button{font-size:.78rem;padding:10px 2px}
+.ans{min-height:56px;display:flex;flex-wrap:wrap;gap:6px;padding:8px;border:2px dashed var(--bd);border-radius:12px;margin:10px 0;align-items:center}.ans.good{border-color:var(--ok);background:rgba(46,139,87,.12)}.ans.bad{border-color:var(--ac)}.bank{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.tk{padding:8px 12px;border:1px solid var(--bd);background:var(--card);color:var(--fg);border-radius:10px;font:inherit;font-size:1.2rem;cursor:pointer}.tk.ok{border-color:var(--ok);background:var(--ok);color:#fff}
+#cmsg{height:min(52vh,420px);overflow:auto;display:flex;flex-direction:column;gap:8px;padding:6px 2px;margin:8px 0}.b{max-width:88%;padding:10px 12px;border-radius:14px;border:1px solid var(--bd);background:var(--card)}.b.me{align-self:flex-end;background:var(--ac);color:#fff;border-color:var(--ac)}.b .jp{font-size:1.2rem;font-weight:600}.kor{margin:6px 0;padding:6px 8px;border-radius:8px;background:var(--ac2);font-size:.9rem}.crow{display:flex;gap:8px}.crow .rin{flex:1}
+.rar{position:relative;height:320px;border:1px solid var(--bd);border-radius:14px;background:var(--card);overflow:hidden;margin:10px 0;transition:background .15s}.rar.hit{background:var(--ac2)}
+.fl{position:absolute;top:0;left:0;font-size:1.8rem;padding:2px 10px;border-radius:10px;background:var(--ac2);color:var(--ac);font-weight:700;white-space:nowrap}
+.rin{width:100%;padding:12px;font:inherit;font-size:1.1rem;border:1px solid var(--bd);border-radius:12px;background:var(--card);color:var(--fg)}
+h2{margin:4px 0 8px;font-size:1.1rem}p{margin:4px 0}.mut{color:var(--mut);font-size:.9rem}
+</style>
+</head>
+<body>
+<main>
+<header><h1>日本語 <span>Cepat</span></h1><div class="xp" id="xp">⭐ 0 XP</div></header>
+<nav id="nav">
+<button data-t="bel" class="on">📖 Belajar</button><button data-t="tul">✍️ Tulis</button><button data-t="kuis">🧠 Kuis</button><button data-t="game">🎮 Game</button><button data-t='chat'>💬 Chat</button>
+</nav>
+
+<section id="bel" class="on">
+<div class="chips" id="bchips"></div>
+<div id="bsel" class="card cen" style="display:none"></div>
+<div id="bgrid"></div>
+<p class="mut cen">Ketuk huruf untuk mendengar suaranya.</p>
+</section>
+
+<section id="tul">
+<div class="chips"><button class="chip on" data-s="h">Hiragana</button><button class="chip" data-s="k">Katakana</button><button class="chip" id="gtog">Panduan: ON</button></div>
+<div class="cen"><div class="mid" id="tinfo"></div></div>
+<div class="pad"><div class="gd" id="tgd"></div><canvas id="cv" width="320" height="320"></canvas></div>
+<div class="row"><button class="btn g" id="tp">◀</button><button class="btn g" id="tc">🧽 Hapus</button><button class="btn g" id="ts">🔊</button><button class="btn g" id="tr">🎲</button><button class="btn" id="tn">▶</button></div>
+<p class="mut cen">Tulis mengikuti bayangan huruf. Urutan goresan: umumnya dari atas ke bawah, kiri ke kanan.</p>
+</section>
+
+<section id="kuis">
+<div id="kmenu">
+<div class="card"><h2>Pilih jenis kuis</h2>
+<div class="chips" id="kmode"><button class="chip on" data-m="kr">Kana → Romaji</button><button class="chip" data-m="rk">Romaji → Kana</button><button class="chip" data-m="jr">Kosakata JP → ID</button><button class="chip" data-m="rj">Kosakata ID → JP</button></div>
+<div class="chips" id="kscr"><button class="chip on" data-s="h">Hiragana</button><button class="chip" data-s="k">Katakana</button><button class="chip" data-s="m">Campur</button></div>
+<button class="btn" id="kgo">Mulai (10 soal)</button></div></div>
+<div id="kqa"></div>
+</section>
+
+<section id="game"><button class='chip' id='gback' style='display:none;margin-bottom:10px'>← Semua game</button>
+<div id='ghub'><div class='tiles'>
+<button class='tile hot' data-g='duel'><span>🌐</span><b>Duel Online</b><small>Main bareng teman lewat room &amp; kode undangan</small><em>MULTIPLAYER</em></button>
+<button class='tile' data-g='hujan'><span>🌧️</span><b>Hujan Kana</b><small>Ketik sebelum jatuh</small><em>SULIT</em></button>
+<button class='tile' data-g='tembak'><span>⚡</span><b>Tembak Cepat</b><small>30 detik non-stop</small></button>
+<button class='tile' data-g='susun'><span>🧩</span><b>Susun Kalimat</b><small>Rangkai kata jadi kalimat</small><em>BARU</em></button>
+<button class='tile' data-g='kartu'><span>🃏</span><b>Cocokkan Kartu</b><small>Pasangkan huruf</small></button>
+</div></div>
+<div class='gm' data-g='duel'><div id='dbox'></div></div>
+<div class='gm' data-g='susun' id='sbox'></div>
+<div class="card"><h2>⚡ Tembak Cepat</h2><p class="mut">Jawab sebanyak mungkin dalam 30 detik.</p><div class="row" style="justify-content:flex-start"><button class="btn" id="gta">Mulai</button></div></div>
+<div id="gqa"></div>
+<div class="card"><h2>🃏 Cocokkan Kartu</h2><p class="mut">Pasangkan huruf Jepang dengan romaji-nya.</p><div class="row" style="justify-content:flex-start"><button class="btn" id="gmm">Acak kartu</button></div><div class="mem" id="mem" style="margin-top:12px"></div><p class="cen" id="mmsg"></p></div>
+<div class="card"><h2>🌧️ Hujan Kana <span class="mut">(sulit)</span></h2><p class="mut">Huruf jatuh dari atas. Ketik romaji-nya sebelum menyentuh dasar! Makin tinggi skor, makin cepat dan mulai muncul kata panjang. Tiap 10 combo, 1 nyawa pulih. Salah ketik = combo hangus.</p><div id="rhud" class="bar"><span>♥♥♥</span></div><div class="rar" id="rar"></div><input class="rin" id="rin" placeholder="ketik romaji di sini…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><div class="row"><button class="btn" id="rgo">Mulai</button></div><p class="mut cen" id="rbest"></p></div>
+</section>
+<section id='chat'>
+<div class='chips' id='cmode'><button class='chip on' data-m='ngobrol'>Ngobrol</button><button class='chip' data-m='koreksi'>Koreksi kalimatku</button><button class='chip' data-m='arti'>Tanya arti</button></div>
+<div class='chips' id='clv'><button class='chip on' data-l='pemula'>Pemula</button><button class='chip' data-l='menengah'>Menengah</button></div>
+<div class='chips' id='ctp'><button class='chip' data-q='Perkenalan diri'>👋 Perkenalan</button><button class='chip' data-q='Memesan makanan di restoran'>🍜 Restoran</button><button class='chip' data-q='Bertanya arah ke stasiun'>🚉 Arah</button><button class='chip' data-q='Belanja di toko'>🛍️ Belanja</button></div>
+<div id='cmsg'></div>
+<div class='crow'><input class='rin' id='cin' placeholder='Ketik Jepang, romaji, atau Indonesia…' autocomplete='off'><button class='btn' id='csend'>Kirim</button></div>
+<p class='mut cen'>Sakura-sensei membalas dengan Jepang, romaji, dan arti Indonesia.</p>
+</section>
+</main>
+
+<script>
+const HR="a i u e o ka ki ku ke ko sa shi su se so ta chi tsu te to na ni nu ne no ha hi fu he ho ma mi mu me mo ya yu yo ra ri ru re ro wa wo n".split(" ");
+const HG="あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん".split("");
+const KG="アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン".split("");
+const mk=g=>g.map((c,i)=>({k:c,r:HR[i]}));
+const POOL={h:mk(HG),k:mk(KG)};POOL.m=POOL.h.concat(POOL.k);
+const V=[["こんにちは","konnichiwa","halo"],["ありがとう","arigatou","terima kasih"],["さようなら","sayounara","selamat tinggal"],["おはよう","ohayou","selamat pagi"],["はい","hai","ya"],["いいえ","iie","tidak"],["みず","mizu","air"],["ひ","hi","api"],["やま","yama","gunung"],["ほん","hon","buku"],["ねこ","neko","kucing"],["いぬ","inu","anjing"],["さかな","sakana","ikan"],["たべる","taberu","makan"],["のむ","nomu","minum"],["ひと","hito","orang"],["つき","tsuki","bulan"],["はな","hana","bunga"],["あめ","ame","hujan"],["くるま","kuruma","mobil"]];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rnd=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+let xp=0;try{xp=+localStorage.getItem("nx")||0}catch(e){}
+function addXp(n){xp+=n;$("#xp").textContent="⭐ "+xp+" XP";try{localStorage.setItem("nx",xp)}catch(e){}}
+addXp(0);
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function chips(box,cb){box.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;box.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));b.classList.add("on");cb&&cb(b)})}
+
+// Tabs
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$$("#nav button").forEach(x=>x.classList.toggle("on",x===b));$$("main section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.t))});
+
+// Belajar
+let bs="h";
+$("#bchips").innerHTML='<button class="chip on" data-s="h">Hiragana</button><button class="chip" data-s="k">Katakana</button><button class="chip" data-s="v">Kosakata</button>';
+function renderB(){
+ const g=$("#bgrid");$("#bsel").style.display="none";
+ if(bs==="v"){g.innerHTML=V.map((v,i)=>`<div class="v"><div><b>${v[0]}</b><small>${v[1]} · ${v[2]}</small></div><button class="chip" data-i="${i}">🔊</button></div>`).join("");return}
+ g.className="grid";g.innerHTML=POOL[bs].map((c,i)=>`<button class="k" data-i="${i}"><b>${c.k}</b><small>${c.r}</small></button>`).join("");
+}
+chips($("#bchips"),b=>{bs=b.dataset.s;$("#bgrid").className="";renderB()});
+$("#bgrid").addEventListener("click",e=>{
+ if(bs==="v"){const b=e.target.closest("[data-i]");if(b)say(V[b.dataset.i][0]);return}
+ const b=e.target.closest(".k");if(!b)return;const c=POOL[bs][b.dataset.i];say(c.k);
+ const s=$("#bsel");s.style.display="block";s.innerHTML=`<div class="big">${c.k}</div><p><b>${c.r}</b></p><button class="btn" id="goW">✍️ Latihan tulis</button>`;
+ $("#goW").onclick=()=>{ts_=bs;ti=+b.dataset.i;setT();$$("#nav button")[1].click()};
+});
+renderB();
+
+// Tulis
+let ts_="h",ti=0,guide=true;
+const cv=$("#cv"),cx=cv.getContext("2d");
+function setT(){const c=POOL[ts_][ti];$("#tgd").textContent=c.k;$("#tgd").style.visibility=guide?"visible":"hidden";$("#tinfo").innerHTML=`<b>${c.k}</b> = ${c.r}`;cx.clearRect(0,0,320,320);
+ $$("#tul .chips .chip[data-s]").forEach(x=>x.classList.toggle("on",x.dataset.s===ts_))}
+chips($("#tul .chips"),b=>{if(b.dataset.s){ts_=b.dataset.s;ti=0;setT()}});
+$("#gtog").onclick=function(){guide=!guide;this.classList.remove("on");this.textContent="Panduan: "+(guide?"ON":"OFF");setT()};
+$("#tp").onclick=()=>{ti=(ti+45)%46;setT()};$("#tn").onclick=()=>{ti=(ti+1)%46;addXp(1);setT()};
+$("#tr").onclick=()=>{ti=Math.floor(Math.random()*46);setT()};$("#tc").onclick=()=>cx.clearRect(0,0,320,320);
+$("#ts").onclick=()=>say(POOL[ts_][ti].k);
+let dr=false,lp=null;
+function pt(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*320/r.width,y:(e.clientY-r.top)*320/r.height}}
+cv.addEventListener("pointerdown",e=>{dr=true;lp=pt(e);cv.setPointerCapture(e.pointerId);cx.fillStyle=getComputedStyle(document.body).color;cx.beginPath();cx.arc(lp.x,lp.y,7,0,7);cx.fill()});
+cv.addEventListener("pointermove",e=>{if(!dr)return;const p=pt(e);cx.strokeStyle=getComputedStyle(document.body).color;cx.lineWidth=14;cx.lineCap="round";cx.beginPath();cx.moveTo(lp.x,lp.y);cx.lineTo(p.x,p.y);cx.stroke();lp=p});
+["pointerup","pointercancel"].forEach(n=>cv.addEventListener(n,()=>dr=false));
+setT();
+
+// Mesin kuis
+function makeQ(m,s){
+ if(m==="kr"||m==="rk"){const p=POOL[s],c=rnd(p);let o=[c];while(o.length<4){const x=rnd(p);if(!o.some(y=>y.r===x.r))o.push(x)}
+  return m==="kr"?{q:c.k,big:1,a:c.r,o:shuf(o).map(x=>x.r)}:{q:c.r,a:c.k,o:shuf(o).map(x=>x.k)}}
+ const c=rnd(V);let o=[c];while(o.length<4){const x=rnd(V);if(!o.includes(x))o.push(x)}
+ return m==="jr"?{q:c[0],sub:c[1],big:1,a:c[2],o:shuf(o).map(x=>x[2])}:{q:c[2],a:c[0],o:shuf(o).map(x=>x[0])};
+}
+function run(el,cfg){
+ let n=0,sc=0,st=0,left=cfg.time||0,done=false,tm;
+ function end(){done=true;clearInterval(tm);addXp(sc*5);el.innerHTML=`<div class="card cen"><h2>Selesai! 🎉</h2><div class="big">${sc}</div><p>${cfg.total?"benar dari "+n+" soal":"jawaban benar"} · +${sc*5} XP</p><div class="row"><button class="btn" id="again">Main lagi</button></div></div>`;$("#again").onclick=()=>run(el,cfg)}
+ function next(){
+  if(done)return;if(cfg.total&&n>=cfg.total)return end();
+  const q=makeQ(cfg.mode,cfg.script);
+  el.innerHTML=`<div class="card"><div class="bar"><span>${cfg.total?"Soal "+(n+1)+"/"+cfg.total:"⏱ <b id='tl'>"+left+"</b> dtk"}</span><span>🔥 ${st} · ✔ ${sc}</span></div><div class="cen ${q.big?"big":"mid"}">${q.q}</div>${q.sub?`<p class="cen mut">${q.sub}</p>`:""}<div class="opts">${q.o.map(x=>`<button>${x}</button>`).join("")}</div></div>`;
+  if(q.big&&cfg.mode==="jr")say(q.q);
+  el.querySelectorAll(".opts button").forEach(b=>b.onclick=()=>{
+   if(done)return;el.querySelectorAll(".opts button").forEach(x=>{x.disabled=true;if(x.textContent===q.a)x.classList.add("ok")});
+   if(b.textContent===q.a){sc++;st++}else{st=0;b.classList.add("no")}
+   n++;setTimeout(next,cfg.time?350:750)});
+ }
+ clearInterval(tm);
+ if(cfg.time)tm=setInterval(()=>{left--;const t=$("#tl");if(t)t.textContent=left;if(left<=0)end()},1000);
+ next();
+}
+let km="kr",ks="h";
+chips($("#kmode"),b=>km=b.dataset.m);chips($("#kscr"),b=>ks=b.dataset.s);
+$("#kgo").onclick=()=>run($("#kqa"),{mode:km,script:ks,total:10});
+$("#gta").onclick=()=>run($("#gqa"),{mode:"kr",script:"m",time:30});
+
+// Cocokkan kartu
+let first=null,lock=false,pairs=0;
+$("#gmm").onclick=()=>{
+ const ch=shuf(POOL.h).slice(0,6);pairs=0;first=null;$("#mmsg").textContent="";
+ const cards=shuf(ch.flatMap(c=>[{id:c.r,t:c.k},{id:c.r,t:c.r}]));
+ $("#mem").innerHTML=cards.map((c,i)=>`<button class="mc" data-id="${c.id}" data-t="${c.t}">?</button>`).join("");
+};
+$("#mem").addEventListener("click",e=>{
+ const b=e.target.closest(".mc");if(!b||lock||b.classList.contains("up")||b.classList.contains("done"))return;
+ b.classList.add("up");b.textContent=b.dataset.t;
+ if(!first){first=b;return}
+ if(first.dataset.id===b.dataset.id){[first,b].forEach(x=>x.className="mc done");first=null;if(++pairs===6){$("#mmsg").textContent="Semua cocok! +20 XP 🎉";addXp(20)}}
+ else{lock=true;const f=first;first=null;setTimeout(()=>{[f,b].forEach(x=>{x.className="mc";x.textContent="?"});lock=false},800)}
+});
+// Hujan Kana
+let rain=null,best=0;try{best=+localStorage.getItem("nb")||0}catch(e){}
+$("#rbest").textContent=best?"Skor terbaik: "+best:"";
+function rainStart(){
+ const ar=$("#rar"),inp=$("#rin");ar.innerHTML="";inp.value="";inp.disabled=false;inp.focus();
+ const R={items:[],sc:0,lives:3,combo:0,last:0,spawn:0,over:false};rain=R;
+ const hud=()=>{$("#rhud").innerHTML="<span>"+"♥".repeat(R.lives)+"</span><span>✔ "+R.sc+" · 🔥 "+R.combo+" · Lv "+(1+Math.floor(R.sc/8))+"</span>"};
+ function kill(it){it.el.remove();R.items=R.items.filter(x=>x!==it)}
+ function spawn(){
+  let t,a;if(R.sc>=12&&Math.random()<.35){const v=rnd(V);t=v[0];a=v[1]}else{const c=rnd(POOL.m);t=c.k;a=c.r}
+  const el=document.createElement("div");el.className="fl";el.textContent=t;ar.appendChild(el);
+  el.style.left=Math.random()*Math.max(0,ar.clientWidth-el.offsetWidth)+"px";
+  R.items.push({el,a,y:0});
+ }
+ function over(){
+  R.over=true;inp.disabled=true;addXp(R.sc*3);
+  if(R.sc>best){best=R.sc;try{localStorage.setItem("nb",best)}catch(e){}}
+  $("#rbest").textContent="Skor terbaik: "+best;
+  ar.innerHTML='<div class="cen" style="padding:80px 10px"><h2>Game Over 💥</h2><p>Skor: '+R.sc+' · +'+R.sc*3+' XP</p></div>';
+ }
+ function loop(t){
+  if(R!==rain||R.over)return;
+  const dt=Math.min(.05,(t-R.last)/1000||0);R.last=t;
+  const lv=1+Math.floor(R.sc/8);
+  R.spawn-=dt*1000;if(R.spawn<=0){spawn();R.spawn=Math.max(800,2300-lv*160)}
+  const H=ar.clientHeight;
+  for(const it of R.items.slice()){
+   it.y+=dt*(38+lv*12);it.el.style.transform="translateY("+it.y+"px)";
+   if(it.y>H-38){kill(it);R.lives--;R.combo=0;ar.classList.add("hit");setTimeout(()=>ar.classList.remove("hit"),200);if(R.lives<=0){hud();return over()}}
+  }
+  hud();requestAnimationFrame(loop);
+ }
+ R.kill=kill;R.hud=hud;hud();requestAnimationFrame(loop);
+}
+function rainTry(force){
+ const R=rain;if(!R||R.over)return;const inp=$("#rin"),v=inp.value.trim().toLowerCase();if(!v)return;
+ const c=R.items.filter(i=>i.a===v).sort((a,b)=>b.y-a.y)[0];
+ if(c&&(force||!R.items.some(i=>i.a.length>v.length&&i.a.startsWith(v)))){
+  R.kill(c);R.sc++;R.combo++;if(R.combo%10===0&&R.lives<3)R.lives++;inp.value="";R.hud();return;
+ }
+ if(force||!R.items.some(i=>i.a.startsWith(v))){inp.value="";R.combo=0;R.hud()}
+}
+$("#rin").addEventListener("input",()=>rainTry(false));
+$("#rin").addEventListener("keydown",e=>{if(e.key==="Enter")rainTry(true)});
+$("#rgo").onclick=rainStart;
+$('#gmm').click();
+const GM=[...document.querySelectorAll('#game > .card, #game > #gqa')];['tembak','tembak','kartu','hujan'].forEach((g,i)=>{GM[i].classList.add('gm');GM[i].dataset.g=g});
+function openGame(g){$$('#game .gm').forEach(e=>e.style.display=e.dataset.g===g?'block':'none');$('#ghub').style.display=g?'none':'block';$('#gback').style.display=g?'inline-block':'none';if(rain&&g!=='hujan')rain.over=true}
+$('#ghub').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t)openGame(t.dataset.g)});$('#gback').onclick=()=>openGame('');openGame('');
+// Duel Online
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const D={db:null,uid:null,ok:null,room:null,code:'',un:null,tm:null,seen:-1,at:0,pick:null,adv:-1,paid:0},dbox=$('#dbox');
+const mkCode=()=>Array.from({length:5},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('');
+const live=r=>Object.entries(r.players).filter(([i,p])=>!p.l);
+const dmsg=t=>{const m=$('#dm');if(m)m.textContent=t};
+function home(msg){
+ clearInterval(D.tm);if(D.un){D.un();D.un=null}D.room=null;D.code='';D.seen=-1;D.adv=-1;D.paid=0;
+ if(!D.db){dbox.innerHTML=`<div class='card'><h2>🌐 Duel Online</h2><p class='mut'>Mode online hanya aktif saat halaman dibuka lewat link Claude dengan akun yang sudah masuk.</p></div>`;return}
+ if(D.ok===false){dbox.innerHTML=`<div class='card'><h2>🌐 Duel Online</h2><p class='mut'>Akunmu belum punya izin untuk main online. Minta pemilik halaman menambahkanmu sebagai Kontributor lewat menu Bagikan, lalu buka ulang halaman ini.</p></div>`;return}
+ let nm='';try{nm=localStorage.getItem('nn')||''}catch(e){}
+ dbox.innerHTML=`<div class='card'><h2>🌐 Duel Online</h2><p class='mut'>Adu cepat 10 soal kana dan kosakata lawan temanmu. Buat room baru, atau masuk pakai kode undangan.</p><input class='rin' id='dn' maxlength='12' placeholder='Nama panggilanmu' value='${esc(nm)}'><div class='row'><button class='btn' id='dcr'>➕ Buat Room</button></div><p class='mut cen'>— atau —</p><input class='rin' id='dc' maxlength='5' placeholder='Kode room' autocapitalize='characters' style='text-transform:uppercase;text-align:center;letter-spacing:.2em'><div class='row'><button class='btn g' id='djn'>🔑 Gabung dengan Kode</button></div><p class='cen' id='dm' style='color:var(--ac)'>${msg?esc(msg):''}</p></div>`;
+ $('#dcr').onclick=createRoom;$('#djn').onclick=joinRoom;
+}
+function getName(){const v=$('#dn').value.trim();if(!v){dmsg('Isi nama panggilan dulu ya.');return null}try{localStorage.setItem('nn',v)}catch(e){}return v}
+async function createRoom(){
+ const n=getName();if(!n)return;$('#dcr').disabled=true;
+ try{let code,ref;for(let i=0;i<4;i++){code=mkCode();ref=D.db.doc('rooms/'+code);if(!(await ref.get()).exists)break}
+  await ref.set({host:D.uid,st:'lobby',idx:0,qs:[],players:{[D.uid]:{n,s:0,ai:-1,c:0,l:0}}});enter(code)}
+ catch(e){dmsg('Gagal membuat room ('+(e.code||'coba lagi')+')');$('#dcr').disabled=false}
+}
+async function joinRoom(){
+ const n=getName();if(!n)return;const code=$('#dc').value.trim().toUpperCase();if(code.length<4){dmsg('Masukkan kode room dulu.');return}
+ try{const ref=D.db.doc('rooms/'+code),s=await ref.get();if(!s.exists){dmsg('Kode tidak ditemukan.');return}
+  const r=s.data(),me=r.players[D.uid],act=Object.values(r.players).filter(p=>!p.l).length;
+  if(!me&&r.st!=='lobby'){dmsg('Game di room ini sudah berjalan.');return}
+  if((!me||me.l)&&act>=8){dmsg('Room penuh (maks 8 pemain).');return}
+  if(!me||me.l)await ref.update({players:{[D.uid]:{n,s:0,ai:-1,c:0,l:0}}});
+  enter(code)}catch(e){dmsg('Gagal bergabung ('+(e.code||'coba lagi')+')')}
+}
+function enter(code){
+ D.code=code;D.seen=-1;D.adv=-1;D.paid=0;
+ D.un=D.db.doc('rooms/'+code).onSnapshot(s=>{if(!s.exists){home('Room sudah ditutup oleh host.');return}D.room=s.data();draw()},e=>home('Koneksi terputus ('+e.code+')'));
+ clearInterval(D.tm);D.tm=setInterval(tick,300);
+}
+function draw(){const r=D.room;if(r.st==='lobby'){D.seen=-1;D.adv=-1;D.paid=0;lobby(r)}else if(r.st==='play')play(r);else over(r)}
+function lobby(r){
+ const ps=live(r),host=r.host===D.uid;
+ dbox.innerHTML=`<div class='card cen'><p class='mut'>Kode undangan room</p><div class='code'>${esc(D.code)}</div><button class='chip' id='dcp'>📋 Salin kode</button><h2 style='margin-top:14px'>Ruang tunggu (${ps.length}/8)</h2>${ps.map(([id,p])=>`<div class='v'><span>${esc(p.n)}${id===r.host?' 👑':''}${id===D.uid?' (kamu)':''}</span><span class='mut'>siap ✔</span></div>`).join('')}${host?`<button class='btn' id='dst' ${ps.length<2?'disabled':''}>🚀 Mulai Game</button><p class='mut'>${ps.length<2?'Menunggu minimal 1 teman bergabung…':'Semua siap, tekan mulai!'}</p>`:`<p class='mut'>Menunggu host memulai game…</p>`}<div class='row'><button class='btn g' id='dlv'>Keluar room</button></div></div>`;
+ $('#dcp').onclick=()=>{try{navigator.clipboard.writeText(D.code);$('#dcp').textContent='✔ Tersalin'}catch(e){}};
+ $('#dlv').onclick=leave;if(host)$('#dst').onclick=startDuel;
+}
+async function startDuel(){
+ const r=D.room,qs=[];for(let i=0;i<10;i++){const q=makeQ(rnd(['kr','rk','kr','jr','rj']),'m');qs.push({q:q.q,big:q.big?1:0,sub:q.sub||'',a:q.a,o:q.o})}
+ const pl={};live(r).forEach(([id])=>pl[id]={s:0,ai:-1,c:0});
+ try{await D.db.doc('rooms/'+D.code).update({st:'play',idx:0,qs,players:pl})}catch(e){}
+}
+function play(r){
+ const q=r.qs[r.idx];if(!q)return;
+ if(D.seen!==r.idx){D.seen=r.idx;D.at=Date.now();D.pick=null}
+ const ps=live(r).sort((a,b)=>b[1].s-a[1].s),pk=D.pick!==null;
+ dbox.innerHTML=`<div class='card'><div class='bar'><span>Soal ${r.idx+1}/${r.qs.length}</span><span>⏱ <b id='dtl'>12</b> dtk</span></div><div class='cen ${q.big?'big':'mid'}'>${esc(q.q)}</div>${q.sub?`<p class='cen mut'>${esc(q.sub)}</p>`:''}<div class='opts'>${q.o.map((x,i)=>`<button data-i='${i}' ${pk?'disabled':''} class='${pk?(x===q.a?'ok':(x===D.pick?'no':'')):''}'>${esc(x)}</button>`).join('')}</div><p class='cen mut'>${pk?'Jawaban terkirim, menunggu pemain lain…':'Makin cepat, makin besar poinnya!'}</p></div><div class='card'><h2>Papan skor</h2>${ps.map(([id,p])=>`<div class='v'><span>${p.ai===r.idx?'✅':'⏳'} ${esc(p.n)}${id===D.uid?' (kamu)':''}</span><b>${p.s}</b></div>`).join('')}</div>`;
+ dbox.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>ans(+b.dataset.i));
+}
+async function ans(i){
+ const r=D.room,q=r.qs[r.idx];if(D.pick!==null)return;D.pick=q.o[i];
+ const ok=D.pick===q.a,pts=ok?100+Math.max(0,Math.min(100,Math.round((10000-(Date.now()-D.at))/100))):0,me=r.players[D.uid]||{s:0};
+ play(r);
+ try{await D.db.doc('rooms/'+D.code).update({players:{[D.uid]:{s:(me.s||0)+pts,ai:r.idx,c:ok?1:0}}})}catch(e){}
+}
+function tick(){
+ const r=D.room;if(!r||r.st!=='play')return;const el=Date.now()-D.at,t=$('#dtl');if(t)t.textContent=Math.max(0,12-Math.floor(el/1000));
+ if(r.host===D.uid&&D.adv!==r.idx){
+  if(live(r).every(([i,p])=>p.ai===r.idx)){D.adv=r.idx;setTimeout(nextQ,1200)}else if(el>12500){D.adv=r.idx;nextQ()}
+ }
+}
+function nextQ(){const r=D.room;if(!r||r.st!=='play')return;D.db.doc('rooms/'+D.code).update(r.idx+1<r.qs.length?{idx:r.idx+1}:{st:'end'}).catch(()=>{})}
+function over(r){
+ const ps=live(r).sort((a,b)=>b[1].s-a[1].s),me=r.players[D.uid]||{s:0},host=r.host===D.uid,md=['🥇','🥈','🥉'],gain=Math.round(me.s/10);
+ if(!D.paid){D.paid=1;addXp(gain)}
+ dbox.innerHTML=`<div class='card cen'><h2>🏁 Hasil Akhir</h2>${ps.map(([id,p],i)=>`<div class='v'><span>${md[i]||(i+1)+'.'} ${esc(p.n)}${id===D.uid?' (kamu)':''}</span><b>${p.s}</b></div>`).join('')}<p class='mut'>+${gain} XP</p><div class='row'>${host?`<button class='btn' id='dag'>🔁 Main lagi</button>`:`<span class='mut'>Menunggu host…</span>`}<button class='btn g' id='dlv'>Keluar</button></div></div>`;
+ $('#dlv').onclick=leave;if(host)$('#dag').onclick=()=>D.db.doc('rooms/'+D.code).update({st:'lobby',idx:0,qs:[]}).catch(()=>{});
+}
+async function leave(){
+ const r=D.room,c=D.code;
+ try{if(r&&r.host===D.uid)await D.db.doc('rooms/'+c).delete();else await D.db.doc('rooms/'+c).update({players:{[D.uid]:{l:1}}})}catch(e){}
+ home();
+}
+(async()=>{try{if(window.claude){D.db=await claude.use('db');const u=await claude.use('user');if(u){D.uid=await u.id();D.ok=await u.can('data.write')}}}catch(e){}
+ if(!D.uid)D.uid='g'+Math.random().toString(36).slice(2,9);home()})();
+// Kosakata tambahan
+V.push(...'わたし|watashi|saya;あなた|anata|kamu;かれ|kare|dia (laki-laki);かのじょ|kanojo|dia (perempuan);ともだち|tomodachi|teman;かぞく|kazoku|keluarga;おとうさん|otousan|ayah;おかあさん|okaasan|ibu;せんせい|sensei|guru;がくせい|gakusei|pelajar;こども|kodomo|anak;ごはん|gohan|nasi;パン|pan|roti;たまご|tamago|telur;にく|niku|daging;やさい|yasai|sayuran;くだもの|kudamono|buah;りんご|ringo|apel;おちゃ|ocha|teh;コーヒー|koohii|kopi;ぎゅうにゅう|gyuunyuu|susu;すし|sushi|sushi;ラーメン|raamen|ramen;おいしい|oishii|enak;うち|uchi|rumah;がっこう|gakkou|sekolah;えき|eki|stasiun;みせ|mise|toko;びょういん|byouin|rumah sakit;こうえん|kouen|taman;うみ|umi|laut;かわ|kawa|sungai;き|ki|pohon;そら|sora|langit;いく|iku|pergi;くる|kuru|datang;みる|miru|melihat;きく|kiku|mendengar;よむ|yomu|membaca;かく|kaku|menulis;はなす|hanasu|berbicara;あう|au|bertemu;ねる|neru|tidur;おきる|okiru|bangun;かう|kau|membeli;あそぶ|asobu|bermain;べんきょう|benkyou|belajar;すき|suki|suka;おおきい|ookii|besar;ちいさい|chiisai|kecil;あたらしい|atarashii|baru;ふるい|furui|lama;たかい|takai|tinggi/mahal;やすい|yasui|murah;あつい|atsui|panas;さむい|samui|dingin;たのしい|tanoshii|menyenangkan;かわいい|kawaii|imut;むずかしい|muzukashii|sulit;やさしい|yasashii|mudah/baik;いち|ichi|satu;に|ni|dua;さん|san|tiga;よん|yon|empat;ご|go|lima;ろく|roku|enam;なな|nana|tujuh;はち|hachi|delapan;きゅう|kyuu|sembilan;じゅう|juu|sepuluh;きょう|kyou|hari ini;あした|ashita|besok;きのう|kinou|kemarin;いま|ima|sekarang;あさ|asa|pagi;よる|yoru|malam;すみません|sumimasen|permisi/maaf;ごめんなさい|gomennasai|maaf;おやすみ|oyasumi|selamat tidur;いただきます|itadakimasu|selamat makan;おねがいします|onegaishimasu|tolong;だいじょうぶ|daijoubu|tidak apa-apa;がんばって|ganbatte|semangat;ただいま|tadaima|aku pulang'.split(';').map(x=>x.split('|')));
+// Susun Kalimat
+const SS=['Saya minum teh.#わたしは|おちゃを|のみます#watashi wa ocha o nomimasu','Dia membaca buku.#かれは|ほんを|よみます#kare wa hon o yomimasu','Saya pergi ke sekolah.#わたしは|がっこうへ|いきます#watashi wa gakkou e ikimasu','Ibu membeli apel.#おかあさんは|りんごを|かいます#okaasan wa ringo o kaimasu','Hari ini panas.#きょうは|あついです#kyou wa atsui desu','Ramen itu enak.#ラーメンは|おいしいです#raamen wa oishii desu','Teman bermain di taman.#ともだちは|こうえんで|あそびます#tomodachi wa kouen de asobimasu','Kucing itu imut.#ねこは|かわいいです#neko wa kawaii desu','Besok saya bertemu guru.#あしたは|せんせいに|あいます#ashita wa sensei ni aimasu','Saya tidur di malam hari.#わたしは|よるに|ねます#watashi wa yoru ni nemasu','Saya melihat gunung.#わたしは|やまを|みます#watashi wa yama o mimasu','Guru berbicara dengan teman.#せんせいは|ともだちと|はなします#sensei wa tomodachi to hanashimasu','Ayah pergi ke stasiun.#おとうさんは|えきへ|いきます#otousan wa eki e ikimasu','Saya makan sushi di rumah.#わたしは|うちで|すしを|たべます#watashi wa uchi de sushi o tabemasu','Hari ini saya belajar.#きょうは|べんきょうします#kyou wa benkyou shimasu'];
+let S={};
+function susunNew(){
+ const [id,jp,ro]=rnd(SS).split('#'),w=jp.split('|'),all=[...new Set(SS.flatMap(x=>x.split('#')[1].split('|')))],dis=shuf(all.filter(x=>!w.includes(x))).slice(0,2);
+ S={id,w,ro,bank:shuf(w.concat(dis)).map((t,i)=>({t,i,u:0})),ans:[],ok:0,msg:''};susunDraw();
+}
+function susunDraw(){
+ const box=$('#sbox');
+ box.innerHTML=`<div class='card'><h2>🧩 Susun Kalimat</h2><p class='mut'>Ketuk kata untuk menyusun kalimat Jepang dengan arti:</p><div class='cen' style='font-size:1.25rem;margin:8px 0'>“${esc(S.id)}”</div><div class='ans ${S.ok?'good':(S.ans.length===S.w.length?'bad':'')}'>${S.ans.length?S.ans.map((t,k)=>`<button class='tk ${t.t===S.w[k]?'ok':''}' data-a='${k}'>${esc(t.t)}</button>`).join(''):`<span class='mut'>Susun di sini…</span>`}</div><div class='bank'>${S.bank.filter(t=>!t.u).map(t=>`<button class='tk' data-b='${t.i}'>${esc(t.t)}</button>`).join('')}</div><p class='cen' style='font-weight:700;color:${S.ok?'var(--ok)':'var(--ac)'}'>${esc(S.msg)}</p><div class='row'><button class='btn g' id='sclr'>🧽 Ulang</button><button class='btn g' id='ssay'>🔊</button><button class='btn' id='snx'>Berikutnya ▶</button></div></div>`;
+ box.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{if(S.ok)return;const t=S.bank[+b.dataset.b];t.u=1;S.ans.push(t);susunCheck()});
+ box.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{if(S.ok)return;const t=S.ans.splice(+b.dataset.a,1)[0];t.u=0;S.msg='';susunDraw()});
+ $('#sclr').onclick=()=>{S.bank.forEach(t=>t.u=0);S.ans=[];S.ok=0;S.msg='';susunDraw()};$('#ssay').onclick=()=>say(S.w.join(''));$('#snx').onclick=susunNew;
+}
+function susunCheck(){
+ if(S.ans.length===S.w.length){if(S.ans.every((t,k)=>t.t===S.w[k])){S.ok=1;S.msg='✅ Benar! '+S.ro;addXp(5);say(S.w.join(''))}else S.msg='❌ Belum tepat. Ketuk kata di kotak atas untuk melepasnya.'}else S.msg='';
+ susunDraw();
+}
+$('#ghub').addEventListener('click',e=>{const t=e.target.closest('.tile');if(t&&t.dataset.g==='susun')susunNew()});
+// Chatbot Sakura-sensei
+const C={mode:'ngobrol',lv:'pemula',h:[],busy:0},cm=$('#cmsg');let SMP;
+chips($('#cmode'),b=>C.mode=b.dataset.m);chips($('#clv'),b=>C.lv=b.dataset.l);
+const botHtml=r=>`${r.jp?`<div class='jp'>${esc(r.jp)}</div>`:''}${r.romaji?`<div class='mut'>${esc(r.romaji)}</div>`:''}<div>${esc(r.id||'')}</div>${r.koreksi?`<div class='kor'>✏️ ${esc(r.koreksi)}</div>`:''}${r.jp?`<button class='chip' data-s='${esc(r.jp)}'>🔊 Dengar</button>`:''}`;
+function cadd(h,cls){const d=document.createElement('div');d.className='b '+cls;d.innerHTML=h;cm.appendChild(d);cm.scrollTop=cm.scrollHeight;return d}
+cadd(botHtml({jp:'こんにちは！わたしはさくらせんせいです。',romaji:'Konnichiwa! Watashi wa Sakura sensei desu.',id:'Halo! Aku Sakura-sensei. Ayo ngobrol bahasa Jepang, tulis apa saja!'}),'bot');
+cm.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)say(b.dataset.s)});
+const OFF=[[/halo|hai|konnichiwa|こんにちは|ohayou|おはよう/i,{jp:'こんにちは！げんきですか？',romaji:'Konnichiwa! Genki desu ka?',id:'Halo! Apa kabar?'}],[/genki|baik|sehat|げんき/i,{jp:'よかったです！にほんごがすきですか？',romaji:'Yokatta desu! Nihongo ga suki desu ka?',id:'Syukurlah! Kamu suka bahasa Jepang?'}],[/suki|suka|すき/i,{jp:'いいですね！いっしょにがんばりましょう。',romaji:'Ii desu ne! Issho ni ganbarimashou.',id:'Bagus! Mari berjuang bersama.'}],[/arigatou|terima kasih|ありがとう/i,{jp:'どういたしまして！',romaji:'Douitashimashite!',id:'Sama-sama!'}],[/namae|nama|なまえ/i,{jp:'わたしはさくらです。おなまえは？',romaji:'Watashi wa Sakura desu. Onamae wa?',id:'Aku Sakura. Siapa namamu?'}],[/sayounara|jaa ne|dah|さようなら/i,{jp:'さようなら！またね。',romaji:'Sayounara! Mata ne.',id:'Sampai jumpa! Sampai nanti.'}]];
+function offline(t){const m=OFF.find(x=>x[0].test(t));return m?m[1]:{jp:'そうですか。もういちどおねがいします。',romaji:'Sou desu ka. Mou ichido onegaishimasu.',id:'Begitu ya. Tolong ulangi sekali lagi. (Mode offline: jawaban penuh butuh Claude.)'}}
+function cprompt(t){
+ const md={ngobrol:'Lanjutkan percakapan roleplay sederhana dan akhiri dengan 1 pertanyaan lanjutan bahasa Jepang.',koreksi:'Murid menulis kalimat Jepang. Koreksi kalimatnya, jelaskan kesalahannya singkat di field koreksi, dan beri versi benar di field jp.',arti:'Murid bertanya arti atau penggunaan kata/kalimat. Jelaskan singkat di field id dan beri contoh kalimat di field jp.'}[C.mode];
+ return `Kamu Sakura-sensei, guru bahasa Jepang yang ramah untuk pelajar Indonesia level ${C.lv}. ${C.lv==='pemula'?'Pakai kalimat pendek dan kana saja (minim kanji).':'Boleh pakai kanji dasar dan bentuk sopan maupun biasa.'} ${md}
+Balas HANYA JSON valid tanpa teks lain: {"jp":"teks Jepang","romaji":"romaji dari jp","id":"terjemahan atau penjelasan bahasa Indonesia","koreksi":"koreksi singkat untuk murid bila ada, jika tidak kosong"}
+Riwayat:
+${C.h.slice(-8).join('\n')}
+Murid: ${t}`;
+}
+async function csend(t){
+ t=t.trim();if(!t||C.busy)return;C.busy=1;$('#cin').value='';cadd(esc(t),'me');
+ const ty=cadd(`<span class='mut'>Sensei sedang mengetik…</span>`,'bot');let r;
+ if(SMP===undefined){try{SMP=window.claude?await claude.use('sample'):null}catch(e){SMP=null}}
+ if(SMP){try{const o=await SMP(cprompt(t),{cache:false});const m=o.text.match(/\{[\s\S]*\}/);r=m?JSON.parse(m[0]):{id:o.text}}catch(e){r=e&&e.code==='not_granted'?{id:'Izin AI belum diberikan. Kirim lagi lalu setujui permintaan izinnya.'}:e&&e.code==='rate_limited'?{id:'Terlalu cepat, tunggu sebentar lalu kirim lagi.'}:offline(t)}}else r=offline(t);
+ ty.innerHTML=botHtml(r);C.h.push('Murid: '+t,'Sensei: '+(r.jp||r.id));cm.scrollTop=cm.scrollHeight;C.busy=0;addXp(1);
+}
+$('#csend').onclick=()=>csend($('#cin').value);$('#cin').addEventListener('keydown',e=>{if(e.key==='Enter')csend(e.target.value)});
+$('#ctp').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)csend('Ayo roleplay: '+b.dataset.q)});
+</script>
+</body>
+</html>
