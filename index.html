@@ -56,7 +56,7 @@ h2{margin:4px 0 8px;font-size:1.1rem}p{margin:4px 0}.mut{color:var(--mut);font-s
 <main>
 <header><h1>日本語 <span>Cepat</span></h1><div class="xp" id="xp">⭐ 0 XP</div></header>
 <nav id="nav">
-<button data-t="bel" class="on">📖 Belajar</button><button data-t="tul">✍️ Tulis</button><button data-t="kuis">🧠 Kuis</button><button data-t="game">🎮 Game</button><button data-t='chat'>💬 Chat</button>
+<button data-t="bel" class="on">📖 Belajar</button><button data-t="tul">✍️ Tulis</button><button data-t="kuis">🧠 Kuis</button><button data-t="game">🎮 Game</button><button data-t='chat'>💬 Chat</button><button data-t="kamus">📚 Kamus</button>
 </nav>
 
 <section id="bel" class="on">
@@ -65,6 +65,8 @@ h2{margin:4px 0 8px;font-size:1.1rem}p{margin:4px 0}.mut{color:var(--mut);font-s
 <div id="bgrid"></div>
 <p class="mut cen">Ketuk huruf untuk mendengar suaranya.</p>
 </section>
+
+<section id="kamus"><div class="card"><h2>📚 Kamus Kosakata</h2><input id="vsearch" class="rin" placeholder="Cari Jepang, romaji, atau arti…"><div class="chips" id="vfilters"></div><p class="mut" id="vcount"></p></div><div id="vlist"></div></section>
 
 <section id="tul">
 <div class="chips"><button class="chip on" data-s="h">Hiragana</button><button class="chip" data-s="k">Katakana</button><button class="chip" id="gtog">Panduan: ON</button></div>
@@ -114,7 +116,7 @@ const HG="あいうえおかきくけこさしすせそたちつてとなにぬ�
 const KG="アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン".split("");
 const mk=g=>g.map((c,i)=>({k:c,r:HR[i]}));
 const POOL={h:mk(HG),k:mk(KG)};POOL.m=POOL.h.concat(POOL.k);
-const V=[["こんにちは","konnichiwa","halo"],["ありがとう","arigatou","terima kasih"],["さようなら","sayounara","selamat tinggal"],["おはよう","ohayou","selamat pagi"],["はい","hai","ya"],["いいえ","iie","tidak"],["みず","mizu","air"],["ひ","hi","api"],["やま","yama","gunung"],["ほん","hon","buku"],["ねこ","neko","kucing"],["いぬ","inu","anjing"],["さかな","sakana","ikan"],["たべる","taberu","makan"],["のむ","nomu","minum"],["ひと","hito","orang"],["つき","tsuki","bulan"],["はな","hana","bunga"],["あめ","ame","hujan"],["くるま","kuruma","mobil"]];
+const V=[["こんにちは","konnichiwa","halo"],["ありがとう","arigatou","terima kasih"],["さようなら","sayounara","selamat tinggal"],["おはよう","ohayou","selamat pagi"],["こんばんは","konbanwa","selamat malam"],["はい","hai","ya"],["いいえ","iie","tidak"],["すみません","sumimasen","permisi atau maaf"],["おねがいします","onegaishimasu","tolong"],["どういたしまして","douitashimashite","sama-sama"],["みず","mizu","air"],["おちゃ","ocha","teh"],["ごはん","gohan","nasi"],["パン","pan","roti"],["たまご","tamago","telur"],["にく","niku","daging"],["さかな","sakana","ikan"],["りんご","ringo","apel"],["やさい","yasai","sayur"],["くだもの","kudamono","buah"],["ぎゅうにゅう","gyuunyuu","susu"],["たべる","taberu","makan"],["のむ","nomu","minum"],["いく","iku","pergi"],["くる","kuru","datang"],["かえる","kaeru","pulang"],["みる","miru","melihat"],["きく","kiku","mendengar"],["はなす","hanasu","berbicara"],["よむ","yomu","membaca"],["かく","kaku","menulis"],["ねる","neru","tidur"],["おきる","okiru","bangun"],["べんきょうする","benkyou suru","belajar"],["はたらく","hataraku","bekerja"],["あそぶ","asobu","bermain"],["かう","kau","membeli"],["つくる","tsukuru","membuat"],["まつ","matsu","menunggu"],["あう","au","bertemu"],["ひと","hito","orang"],["ともだち","tomodachi","teman"],["せんせい","sensei","guru"],["がくせい","gakusei","murid atau mahasiswa"],["かぞく","kazoku","keluarga"],["おとうさん","otousan","ayah"],["おかあさん","okaasan","ibu"],["おにいさん","oniisan","kakak laki-laki"],["おねえさん","oneesan","kakak perempuan"],["いもうと","imouto","adik perempuan"],["おとうと","otouto","adik laki-laki"],["いえ","ie","rumah"],["がっこう","gakkou","sekolah"],["えき","eki","stasiun"],["びょういん","byouin","rumah sakit"],["みせ","mise","toko"],["としょかん","toshokan","perpustakaan"],["こうえん","kouen","taman"],["まち","machi","kota"],["くに","kuni","negara"],["へや","heya","kamar"],["ほん","hon","buku"],["ノート","nooto","buku catatan"],["えんぴつ","enpitsu","pensil"],["ペン","pen","pena"],["かばん","kaban","tas"],["でんわ","denwa","telepon"],["くるま","kuruma","mobil"],["でんしゃ","densha","kereta"],["じてんしゃ","jitensha","sepeda"],["ねこ","neko","kucing"],["いぬ","inu","anjing"],["とり","tori","burung"],["うま","uma","kuda"],["さる","saru","monyet"],["うし","ushi","sapi"],["あか","aka","merah"],["あお","ao","biru"],["しろ","shiro","putih"],["くろ","kuro","hitam"],["みどり","midori","hijau"],["おおきい","ookii","besar"],["ちいさい","chiisai","kecil"],["あたらしい","atarashii","baru"],["ふるい","furui","lama"],["たかい","takai","tinggi atau mahal"],["やすい","yasui","murah"],["おいしい","oishii","enak"],["たのしい","tanoshii","menyenangkan"],["むずかしい","muzukashii","sulit"],["やさしい","yasashii","mudah atau baik hati"],["あつい","atsui","panas"],["さむい","samui","dingin"],["きょう","kyou","hari ini"],["あした","ashita","besok"],["きのう","kinou","kemarin"],["あさ","asa","pagi"],["ひる","hiru","siang"],["よる","yoru","malam"],["いま","ima","sekarang"],["じかん","jikan","waktu"],["つき","tsuki","bulan"],["ひ","hi","hari atau matahari"],["やま","yama","gunung"],["かわ","kawa","sungai"],["うみ","umi","laut"],["はな","hana","bunga"],["あめ","ame","hujan"],["ゆき","yuki","salju"],["て","te","tangan"],["あし","ashi","kaki"],["め","me","mata"],["みみ","mimi","telinga"],["くち","kuchi","mulut"],["あたま","atama","kepala"],["ここ","koko","di sini"],["そこ","soko","di situ"],["あそこ","asoko","di sana"],["なに","nani","apa"],["だれ","dare","siapa"],["どこ","doko","di mana"],["いつ","itsu","kapan"],["なぜ","naze","mengapa"],["いくら","ikura","berapa harga"],["ひとつ","hitotsu","satu buah"],["ふたつ","futatsu","dua buah"],["みっつ","mittsu","tiga buah"],["わたし","watashi","saya"],["あなた","anata","kamu"],["これ","kore","ini"],["それ","sore","itu"],["あれ","are","itu di sana"],["好き","suki","suka"],["きらい","kirai","tidak suka"],["げんき","genki","sehat atau bersemangat"],["ありがとう","arigatou","terima kasih"]];
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const rnd=a=>a[Math.floor(Math.random()*a.length)],shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
 let xp=0;try{xp=+localStorage.getItem("nx")||0}catch(e){}
@@ -142,6 +144,15 @@ $("#bgrid").addEventListener("click",e=>{
  $("#goW").onclick=()=>{ts_=bs;ti=+b.dataset.i;setT();$$("#nav button")[1].click()};
 });
 renderB();
+
+
+// Kamus, filter, search, and flashcard favorites
+const VCATS=["Semua","Salam","Makanan","Kata kerja","Orang","Tempat","Benda","Sifat","Waktu","Alam","Tubuh","Lainnya"];
+let vcat="Semua",vflash=0;
+const catOf=v=>{let x=v[2];if(/halo|terima kasih|selamat|permisi|tolong|sama-sama|maaf/.test(x))return "Salam";if(/air|teh|nasi|roti|telur|daging|ikan|apel|sayur|buah|susu/.test(x))return "Makanan";if(/makan|minum|pergi|datang|pulang|melihat|mendengar|berbicara|membaca|menulis|tidur|bangun|belajar|bekerja|bermain|membeli|membuat|menunggu|bertemu/.test(x))return "Kata kerja";if(/ayah|ibu|kakak|adik|keluarga|teman|guru|murid|mahasiswa|orang/.test(x))return "Orang";if(/rumah|sekolah|stasiun|rumah sakit|toko|perpustakaan|taman|kota|negara|kamar/.test(x))return "Tempat";if(/buku|catatan|pensil|pena|tas|telepon|mobil|kereta|sepeda/.test(x))return "Benda";if(/besar|kecil|baru|lama|tinggi|mahal|murah|enak|menyenangkan|sulit|mudah|panas|dingin|suka|tidak suka|sehat/.test(x))return "Sifat";if(/hari ini|besok|kemarin|pagi|siang|malam|sekarang|waktu|bulan/.test(x))return "Waktu";if(/gunung|sungai|laut|bunga|hujan|salju|matahari/.test(x))return "Alam";if(/tangan|kaki|mata|telinga|mulut|kepala/.test(x))return "Tubuh";return "Lainnya"};
+function renderV(){let q=( $('#vsearch').value||'').toLowerCase();let arr=V.filter(v=>(vcat==='Semua'||catOf(v)===vcat)&&v.join(' ').toLowerCase().includes(q));$('#vcount').textContent=arr.length+' kosakata ditemukan';$('#vlist').innerHTML=arr.map(v=>`<div class="v"><div><b>${v[0]}</b><small>${v[1]} · ${v[2]}</small></div><button class="chip" data-word="${v[0]}">🔊</button></div>`).join('')||'<div class="card cen">Tidak ditemukan.</div>'; }
+$('#vfilters').innerHTML=VCATS.map(c=>`<button class="chip ${c==='Semua'?'on':''}" data-cat="${c}">${c}</button>`).join('');
+$('#vfilters').onclick=e=>{let b=e.target.closest('[data-cat]');if(!b)return;vcat=b.dataset.cat;$('#vfilters').querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));renderV()};$('#vsearch').addEventListener('input',renderV);$('#vlist').addEventListener('click',e=>{let b=e.target.closest('[data-word]');if(b)say(b.dataset.word)});renderV();
 
 // Tulis
 let ts_="h",ti=0,guide=true;
